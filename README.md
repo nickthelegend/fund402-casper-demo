@@ -5,7 +5,7 @@ gated resource it **can't afford**. With an empty wallet, the agent borrows
 just-in-time credit from the **Fund402** vault, the loan settles on **Casper**,
 and the data comes back — no human, no pre-funding.
 
-Part of **[Fund402](../fund402)** (Casper Agentic Buildathon 2026).
+Part of **[Fund402](https://github.com/nickthelegend/fund402-casper)** (Casper Agentic Buildathon 2026) — **▶ [watch the 45-second demo](https://github.com/nickthelegend/fund402-casper/blob/main/promo/fund402-promo.mp4)**.
 
 ## What a judge sees in 10 seconds
 
