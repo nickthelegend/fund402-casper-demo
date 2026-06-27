@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { readFileSync } from "node:fs";
-import type { StepId } from "@/lib/flow";
+import { choosePath, EVENT_TO_STEP, type StepId } from "@/lib/flow";
 
 // Fund402 Demo Agent API (Casper) — REAL.
 // Uses @fund402/agent-sdk to call a 402-gated endpoint on the gateway. The SDK
@@ -17,26 +17,7 @@ const AGENT_PEM_PATH = process.env.FUND402_AGENT_SECRET_KEY_PATH ?? "";
 const AGENT_PUBLIC = process.env.FUND402_AGENT_PUBLIC_KEY ?? "";
 const VAULT = process.env.FUND402_VAULT_CONTRACT ?? "";
 
-// Map a natural-language query to a real origin path (data itself is real, served
-// by the gateway proxying the configured ORIGIN_BASE_URL — e.g. Coinbase).
-function choosePath(q: string): string {
-  const s = q.toLowerCase();
-  if (s.includes("btc")) return "prices/BTC-USD/spot";
-  if (s.includes("eth")) return "prices/ETH-USD/spot";
-  if (s.includes("cspr")) return "prices/CSPR-USD/spot";
-  return "prices/BTC-USD/spot";
-}
-
-const EVENT_TO_STEP: Record<string, StepId> = {
-  intercepted_402: "intercepted_402",
-  simulating_borrow: "simulating_borrow",
-  signing_authorization: "signing_authorization",
-  borrow_submitted: "borrow_submitted",
-  payment_settled: "facilitator_settle",
-  payment_sent: "facilitator_settle",
-  request_retried: "request_retried",
-  payment_confirmed: "data_received",
-};
+// choosePath + EVENT_TO_STEP now live in @/lib/flow (shared + unit-tested).
 
 export async function POST(req: NextRequest) {
   const { query } = await req.json().catch(() => ({ query: "BTC price" }));

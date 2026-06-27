@@ -76,6 +76,28 @@ export const actorColor: Record<FlowStep["actor"], string> = {
   Casper: "#f43f5e",
 };
 
+// Map a natural-language query to a real origin path the gateway proxies.
+export function choosePath(q: string): string {
+  const s = q.toLowerCase();
+  // Match whole tokens, not substrings (so "something" doesn't match "eth").
+  if (/\b(btc|bitcoin)\b/.test(s)) return "prices/BTC-USD/spot";
+  if (/\b(eth|ethereum)\b/.test(s)) return "prices/ETH-USD/spot";
+  if (/\b(cspr|casper)\b/.test(s)) return "prices/CSPR-USD/spot";
+  return "prices/BTC-USD/spot";
+}
+
+// Map the agent-sdk's runtime events onto the visualized flow steps.
+export const EVENT_TO_STEP: Record<string, StepId> = {
+  intercepted_402: "intercepted_402",
+  simulating_borrow: "simulating_borrow",
+  signing_authorization: "signing_authorization",
+  borrow_submitted: "borrow_submitted",
+  payment_settled: "facilitator_settle",
+  payment_sent: "facilitator_settle",
+  request_retried: "request_retried",
+  payment_confirmed: "data_received",
+};
+
 export interface DemoResult {
   configured: boolean;
   reason?: string;
