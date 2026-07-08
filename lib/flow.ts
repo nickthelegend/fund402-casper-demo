@@ -82,7 +82,8 @@ export function choosePath(q: string): string {
   // Match whole tokens, not substrings (so "something" doesn't match "eth").
   if (/\b(btc|bitcoin)\b/.test(s)) return "prices/BTC-USD/spot";
   if (/\b(eth|ethereum)\b/.test(s)) return "prices/ETH-USD/spot";
-  if (/\b(cspr|casper)\b/.test(s)) return "prices/CSPR-USD/spot";
+  // Coinbase has no CSPR pair; serve real USD market rates for a casper query.
+  if (/\b(cspr|casper)\b/.test(s)) return "exchange-rates?currency=USD";
   return "prices/BTC-USD/spot";
 }
 

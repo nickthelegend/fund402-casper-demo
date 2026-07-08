@@ -12,10 +12,12 @@ import { choosePath, EVENT_TO_STEP, type StepId } from "@/lib/flow";
 
 const GATEWAY =
   process.env.DEMO_VAULT_URL ??
-  "http://localhost:3005/v/a0000000-0000-0000-0000-000000000001/";
+  "http://localhost:3005/api/v/a0000000-0000-0000-0000-000000000001/";
 const AGENT_PEM_PATH = process.env.FUND402_AGENT_SECRET_KEY_PATH ?? "";
 const AGENT_PUBLIC = process.env.FUND402_AGENT_PUBLIC_KEY ?? "";
-const VAULT = process.env.FUND402_VAULT_CONTRACT ?? "";
+// The vault is called via its versioned package hash; prefer it, fall back to
+// the legacy contract var for older configs.
+const VAULT = process.env.FUND402_VAULT_PACKAGE ?? process.env.FUND402_VAULT_CONTRACT ?? "";
 
 // choosePath + EVENT_TO_STEP now live in @/lib/flow (shared + unit-tested).
 
